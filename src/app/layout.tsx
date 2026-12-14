@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Martian_Mono, Unbounded } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ChromeGate } from "@/components/layout/chrome-gate";
 import { StudioBackdrop } from "@/components/layout/studio-backdrop";
 import { Toaster } from "@/components/ui/toaster";
 import { getWorld } from "@/lib/world-server";
@@ -51,9 +52,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <StudioBackdrop />
-        <Navbar world={world} />
+        <ChromeGate>
+          <Navbar world={world} />
+        </ChromeGate>
         <main id="app">{children}</main>
-        <Footer />
+        <ChromeGate>
+          <Footer />
+        </ChromeGate>
         <Toaster />
       </body>
     </html>
