@@ -40,3 +40,35 @@
   --color-danger: var(--rec);
   --font-sans: var(--font-body);
 }
+
+/*
+ * Plantilla de precios (/precios) · tokens editoriales.
+ * Blanco hueso, tinta casi negra, grises técnicos y un solo acento sobrio. Sin radios ni sombras.
+ * Se usan como utilidades: bg-ed-paper, text-ed-ink, border-ed-line, font-ed, etc.
+ */
+@theme {
+  --color-ed-paper: #f5f3ef;
+  --color-ed-white: #ffffff;
+  --color-ed-ink: #1c1c1c;
+  --color-ed-black: #0b0b0b;
+  --color-ed-line: #d8d5cf;
+  --color-ed-line-strong: #1c1c1c;
+  --color-ed-mute: #6e6c68;
+  --color-ed-soft: #ebe8e2;
+  --color-ed-accent: #a3221b;
+  --font-ed: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tracking-ed-tight: -0.03em;
+  --tracking-ed-label: 0.06em;
+  --ease-ed: cubic-bezier(0.2, 0, 0, 1);
+  --animate-ed-marquee: ed-marquee 28s linear infinite;
+  --animate-ed-in: ed-in 0.22s var(--ease-ed);
+}
+
+@keyframes ed-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ed-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
